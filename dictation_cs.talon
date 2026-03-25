@@ -14,11 +14,12 @@ Příkazový režim:
 <phrase>: insert("{phrase} ")
 
 
-^tečka: ". "
-^otazník: "? "
-^vykřičník: "! "
-^(položka seznamu | bod seznamu):  "* "
-^uppgift:                   "- [ ] "
+^tečka: insert(". ")
+^otazník: insert("? ")
+^vykřičník: insert("! ")
+^čárka: insert(", ")
+^(položka seznamu | bod seznamu):  insert("* ")
+^uppgift:                   insert("- [ ] ")
 
 ^(odsaď | odsadit):        edit.indent_more()
 ^(přisaď | přisadit ):     edit.indent_less()
