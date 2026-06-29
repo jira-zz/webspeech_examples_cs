@@ -1,77 +1,76 @@
 mode: dictation
 language: cs
 -
-příkazový režim:
+
+# ── Přepnutí režimu ──────────────────────────────────────────────────────────
+(příkazový režim | Příkazový režim):
     mode.disable("dictation")
     mode.disable("user.czech")
     mode.enable("command")
 
-Příkazový režim:
-    mode.disable("dictation")
-    mode.disable("user.czech")
-    mode.enable("command")
+# ── Psaní ────────────────────────────────────────────────────────────────────
+<phrase>:                      insert("{phrase} ")
+číslo {user.czech_number}:     insert("{czech_number} ")
+příkaz {command}:              user.execute_command("{command}")
 
-<phrase>: insert("{phrase} ")
+^tečka:                        insert(". ")
+^otazník:                      insert("? ")
+^vykřičník:                    insert("! ")
+^čárka:                        insert(", ")
+^(položka seznamu | bod seznamu): insert("* ")
+^uppgift:                      insert("- [ ] ")
 
-smaž doprava : key("delete")
-smaž : key("backspace")
-mazec : key("delete")
-(smaž předchozí slovo | smaž předchozího slovo) : key("ctrl-backspace")
-(smaž následující slovo | smaž další slovo | smaž slovo) : key("ctrl-delete")
-smaž {number} předchozí slova : key("ctrl-backspace:{number}")
-smaž {number} následující slova : key("ctrl-delete:{number}")
-mezera : key("space")
-enter : key("enter")
-tabulátor : key("tab")
-escape : key("escape")
+# ── Základní klávesy ─────────────────────────────────────────────────────────
+mezera:                        key("space")
+enter:                         key("enter")
+tabulátor:                     key("tab")
+escape:                        key("escape")
 
-(kopíruj | kopírovat) : edit.copy()
-(vlož | vložit) : edit.paste()
-(vyjmi | vystřihni) : edit.cut()
+# ── Schránka ─────────────────────────────────────────────────────────────────
+(kopíruj | kopírovat):         edit.copy()
+(vlož | vložit):               edit.paste()
+(vyjmi | vystřihni):           edit.cut()
 
-(zpět | krok zpět) : edit.undo()
-(znovu | krok znovu) : edit.redo()
+# ── Úpravy ───────────────────────────────────────────────────────────────────
+(zpět | krok zpět):            edit.undo()
+(znovu | krok znovu):          edit.redo()
+(ulož | ulož soubor):          edit.save()
+(vyber vše | označ vše):       edit.select_all()
 
-(vyber vše | označ vše) : edit.select_all()
-(ulož | ulož soubor) : edit.save()
+# ── Znak ─────────────────────────────────────────────────────────────────────
+smaž:                          key("backspace")
+smaž doprava:                  key("delete")
+mazec:                         key("delete")
 
-číslo {number} : insert("{number} ")
-příkaz {command} : user.execute_command("{command}")
+# ── Slovo ────────────────────────────────────────────────────────────────────
+(vyber slovo | označ slovo):   edit.select_word()
+(smaž předchozí slovo | smaž předchozího slovo):          key("ctrl-backspace")
+(smaž následující slovo | smaž další slovo | smaž slovo): key("ctrl-delete")
+smaž {user.czech_number} předchozí slova:  key("ctrl-backspace:{czech_number}")
+smaž {user.czech_number} následující slova: key("ctrl-delete:{czech_number}")
 
-^tečka: insert(". ")
-^otazník: insert("? ")
-^vykřičník: insert("! ")
-^čárka: insert(", ")
-
-^(položka seznamu | bod seznamu):  insert("* ")
-^uppgift:                   insert("- [ ] ")
-
-^(odsaď | odsadit):        edit.indent_more()
-^(přisaď | přisadit ):     edit.indent_less()
-
-(vyber řádek | označ řádek): edit.select_line()
-(vyber slovo | označ slovo): edit.select_word()
-(vyber do konce řádku | vyber zbytek řádku): edit.extend_line_end()
+# ── Řádek ────────────────────────────────────────────────────────────────────
+(začátek řádku | jdi na začátek):           edit.line_start()
+(konec řádku | jdi na konec):               edit.line_end()
+(vyber řádek | označ řádek):                edit.select_line()
 (vyber na začátek řádku | vyber začátek řádku): edit.extend_line_start()
-
-(konec řádku | jdi na konec): edit.line_end()
-(začátek řádku | jdi na začátek): edit.line_start()
-(smaž řádek | vymaž řádek): edit.delete_line()
-
-(vyber odstavec | označ odstavec): edit.select_paragraph()
-(smaž odstavec | vymaž odstavec): edit.delete_paragraph()
-(kopíruj odstavec | zkopíruj odstavec): user.copy_paragraph()
-(vyjmi odstavec | vystřihni odstavec): user.cut_paragraph()
-
-vyber {number} řádků nahoru: key("shift-up:{number}")
-vyber {number} řádků dolů:   key("shift-down:{number}")
-smaž {number} řádků nahoru:  key("shift-up:{number} backspace")
-smaž {number} řádků dolů:    key("shift-down:{number} backspace")
-
+(vyber do konce řádku | vyber zbytek řádku):    edit.extend_line_end()
+(smaž řádek | vymaž řádek):                edit.delete_line()
+vyber {user.czech_number} řádků nahoru:    key("shift-up:{czech_number}")
+vyber {user.czech_number} řádků dolů:      key("shift-down:{czech_number}")
+smaž {user.czech_number} řádků nahoru:     key("shift-up:{czech_number} backspace")
+smaž {user.czech_number} řádků dolů:       key("shift-down:{czech_number} backspace")
+^(odsaď | odsadit):                        edit.indent_more()
+^(přisaď | přisadit):                      edit.indent_less()
 nový řádek:
     edit.line_insert_down()
     user.dictation_format_reset()
 
+# ── Odstavec ─────────────────────────────────────────────────────────────────
+(vyber odstavec | označ odstavec):          edit.select_paragraph()
+(smaž odstavec | odstavec):                edit.delete_paragraph()
+(kopíruj odstavec | zkopíruj odstavec):    user.copy_paragraph()
+(vyjmi odstavec | vystřihni odstavec):     user.cut_paragraph()
 nový odstavec:
     edit.line_insert_down()
     edit.line_insert_down()
