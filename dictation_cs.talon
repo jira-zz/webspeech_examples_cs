@@ -11,7 +11,7 @@ language: cs
 # ── Psaní ────────────────────────────────────────────────────────────────────
 <phrase>:                      insert("{phrase} ")
 číslo {user.czech_number}:     insert("{czech_number} ")
-příkaz {command}:              user.execute_command("{command}")
+příkaz <phrase>:               user.czech_run_command("{phrase}")
 
 ^tečka:                        insert(". ")
 ^otazník:                      insert("? ")
@@ -25,6 +25,7 @@ mezera:                        key("space")
 enter:                         key("enter")
 tabulátor:                     key("tab")
 escape:                        key("escape")
+f {user.czech_number}:         key("f{czech_number}")
 
 # ── Schránka ─────────────────────────────────────────────────────────────────
 (kopíruj | kopírovat):         edit.copy()

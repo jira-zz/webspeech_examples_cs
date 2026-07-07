@@ -31,6 +31,6 @@ cs_ctx.lists["user.czech_number"] = {
 }
 
 
-@cs_ctx.capture("user.czech_number", rule="{user.czech_number}")
+@mod.capture(rule="{user.czech_number}")
 def czech_number(m) -> int:
     return int(m.czech_number)

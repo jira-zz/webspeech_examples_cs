@@ -51,11 +51,11 @@ cs_ctx.lists["user.czech_letter"] = {
 }
 
 
-@cs_ctx.capture("user.czech_letter", rule="{user.czech_letter}")
+@mod.capture(rule="{user.czech_letter}")
 def czech_letter(m) -> str:
     return m.czech_letter
 
 
-@cs_ctx.capture("user.czech_letters", rule="{user.czech_letter}+")
+@mod.capture(rule="{user.czech_letter}+")
 def czech_letters(m) -> str:
     return "".join(m.czech_letter_list)
