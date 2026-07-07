@@ -41,6 +41,7 @@ escape:                        key("escape")
 # ── Abeceda ──────────────────────────────────────────────────────────────────
 písmeno {user.czech_letter}:  insert("{czech_letter}")
 hláskuj <user.czech_letters>: insert("{czech_letters}")
+(nápověda abeceda | pomoc abeceda): user.help_list("user.czech_letter")
 
 # ── Znak ─────────────────────────────────────────────────────────────────────
 smaž:                          key("backspace")
