@@ -10,6 +10,11 @@ Značení: `<číslo>` = libovolná česká číslovka 1–20 (`jedna`…`dvacet
 | Řeknu | Stane se |
 |---|---|
 | `příkazový režim` | vypne diktování a čeští režim, zapne příkazový režim |
+| `anglicky` / `anglický režim` / `přepni do angličtiny` | zůstane v diktování, ale přepne rozpoznávání na angličtinu |
+
+Zpátky do češtiny: buď řekni česky `česky` (rozpoznává ho i anglický engine, ale méně
+spolehlivě, protože poslouchá anglický model), nebo spolehlivěji anglicky `czech mode`
+(vestavěný globální příkaz z [webspeech.talon](webspeech.talon), funguje pro libovolný jazyk).
 
 ## Psaní
 | Řeknu | Stane se |

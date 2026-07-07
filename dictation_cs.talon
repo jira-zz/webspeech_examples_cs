@@ -8,6 +8,10 @@ language: cs
     mode.disable("user.czech")
     mode.enable("command")
 
+(anglicky | anglický režim | přepni do angličtiny):
+    mode.disable("user.czech")
+    mode.enable("user.english")
+
 # ── Psaní ────────────────────────────────────────────────────────────────────
 <phrase>:                      insert("{phrase} ")
 číslo {user.czech_number}:     insert("{czech_number} ")
@@ -107,7 +111,7 @@ nový odstavec:
 ^(najdi další | další výskyt)$:            edit.find_next()
 
 # ── Formátování ──────────────────────────────────────────────────────────────
-{user.czech_formatter} <phrase>:           user.insert_formatted(phrase, czech_formatter)
+{user.czech_formatter} <phrase>:           user.insert_formatted("{phrase}", czech_formatter)
 
 # ── Různé ────────────────────────────────────────────────────────────────────
 ^(zdvojit výběr | klonuj výběr)$:          edit.selection_clone()

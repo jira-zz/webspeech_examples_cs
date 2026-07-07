@@ -6,4 +6,8 @@ command mode:
     mode.disable("user.english")
     mode.enable("command")
 
+česky:
+    mode.disable("user.english")
+    mode.enable("user.czech")
+
 <phrase>: insert("{phrase} ")
