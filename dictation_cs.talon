@@ -81,3 +81,14 @@ nový odstavec:
     edit.line_insert_down()
     edit.line_insert_down()
     user.dictation_format_reset()
+
+# ── Snímek obrazovky ─────────────────────────────────────────────────────────
+^snímek obrazovky$:                        user.screenshot()
+^snímek obrazovky <user.czech_number>$:    user.screenshot(czech_number)
+^snímek okna$:                             user.screenshot_window()
+^snímek výběru$:                           user.screenshot_selection()
+^snímek výběru do schránky$:               user.screenshot_selection_clip()
+^nastavení snímků$:                        user.screenshot_settings()
+^snímek obrazovky do schránky$:            user.screenshot_clipboard()
+^snímek obrazovky <user.czech_number> do schránky$: user.screenshot_clipboard(czech_number)
+^snímek okna do schránky$:                 user.screenshot_window_clipboard()
