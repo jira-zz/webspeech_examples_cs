@@ -36,6 +36,11 @@ escape:                        key("escape")
 (znovu | krok znovu):          edit.redo()
 (ulož | ulož soubor):          edit.save()
 (vyber vše | označ vše):       edit.select_all()
+(vymaž vše | smaž vše | vymaž všechno | smaž všechno): user.delete_all()
+
+# ── Abeceda ──────────────────────────────────────────────────────────────────
+písmeno {user.czech_letter}:  insert("{czech_letter}")
+hláskuj <user.czech_letters>: insert("{czech_letters}")
 
 # ── Znak ─────────────────────────────────────────────────────────────────────
 smaž:                          key("backspace")
