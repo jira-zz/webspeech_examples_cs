@@ -92,3 +92,29 @@ nový odstavec:
 ^snímek obrazovky do schránky$:            user.screenshot_clipboard()
 ^snímek obrazovky <user.czech_number> do schránky$: user.screenshot_clipboard(czech_number)
 ^snímek okna do schránky$:                 user.screenshot_window_clipboard()
+
+# ── Opakování ────────────────────────────────────────────────────────────────
+^(opakuj | zopakuj)$:                      core.repeat_command(1)
+^(opakuj | zopakuj) <user.czech_number>$:  core.repeat_command(czech_number)
+^(opakuj frázi | zopakuj frázi)$:          core.repeat_partial_phrase(1)
+^(opakuj frázi | zopakuj frázi) <user.czech_number>$: core.repeat_partial_phrase(czech_number)
+
+# ── Pohyb a hledání ──────────────────────────────────────────────────────────
+^(slovo zpět | slovo vlevo)$:              edit.word_left()
+^(slovo vpřed | slovo vpravo)$:            edit.word_right()
+^(najdi | hledej)$:                        edit.find()
+^(najdi další | další výskyt)$:            edit.find_next()
+
+# ── Formátování ──────────────────────────────────────────────────────────────
+{user.czech_formatter} <phrase>:           user.insert_formatted(phrase, czech_formatter)
+
+# ── Různé ────────────────────────────────────────────────────────────────────
+^(zdvojit výběr | klonuj výběr)$:          edit.selection_clone()
+^(zdvojit řádek | klonuj řádek)$:          edit.line_clone()
+^vlož beze stylu$:                         edit.paste_match_style()
+^(střed řádku | doprostřed řádku)$:        user.line_middle()
+^(stránka nahoru | posuň nahoru)$:         edit.page_up()
+^(stránka dolů | posuň dolů)$:             edit.page_down()
+^přibliž$:                                 edit.zoom_in()
+^oddal$:                                   edit.zoom_out()
+^(zoom reset | výchozí přiblížení)$:       edit.zoom_reset()
