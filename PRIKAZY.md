@@ -116,6 +116,9 @@ václav=v, dvojité vé=w, xaver=x, ypsilon=y, dlouhé ypsilon=ý, zuzana=z, žo
 | `snímek obrazovky <číslo> do schránky` | screenshot konkrétního monitoru do schránky |
 | `snímek okna do schránky` | screenshot okna do schránky |
 | `nastavení snímků` | otevře nastavení screenshotů (jen macOS) |
+| `snímek oblasti` | zahájí dvouklikový výběr oblasti — klikni levým tlačítkem myši na dva protilehlé rohy, mezitím se kreslí živý náhled; výsledek se uloží do souboru |
+| `snímek oblasti do schránky` | totéž jako `snímek oblasti`, ale výsledek se zkopíruje do schránky |
+| `zruš snímek oblasti` | zruší právě probíhající výběr oblasti (lze i pravým klikem nebo klávesou escape) |
 
 ## Opakování
 | Řeknu | Stane se |

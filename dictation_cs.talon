@@ -98,6 +98,11 @@ nový odstavec:
 ^snímek obrazovky <user.czech_number> do schránky$: user.screenshot_clipboard(czech_number)
 ^snímek okna do schránky$:                 user.screenshot_window_clipboard()
 
+# ── Snímek oblasti ───────────────────────────────────────────────────────────
+^snímek oblasti$:                          user.region_screenshot_start()
+^snímek oblasti do schránky$:              user.region_screenshot_start_clip()
+^zruš snímek oblasti$:                     user.region_screenshot_cancel()
+
 # ── Opakování ────────────────────────────────────────────────────────────────
 ^(opakuj | zopakuj)$:                      core.repeat_command(1)
 ^(opakuj | zopakuj) <user.czech_number>$:  core.repeat_command(czech_number)
