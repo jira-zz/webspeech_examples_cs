@@ -38,6 +38,10 @@ spolehlivě, protože poslouchá anglický model), nebo spolehlivěji anglicky `
 | `kopíruj` / `kopírovat` | zkopírovat |
 | `vlož` / `vložit` | vložit |
 | `vyjmi` / `vystřihni` | vyjmout |
+| `kopíruj vše do schránky` / `kopíruj všechno do schránky` | zkopírovat celý dokument do schránky |
+| `vyjmi vše do schránky` / `vystřihni všechno do schránky` | vyjmout celý dokument do schránky |
+| `kopíruj řádek do schránky` / `zkopíruj řádek do schránky` | zkopírovat celý řádek do schránky |
+| `vyjmi řádek do schránky` / `vystřihni řádek do schránky` | vyjmout celý řádek do schránky |
 
 ## Úpravy
 | Řeknu | Stane se |
@@ -89,6 +93,8 @@ václav=v, dvojité vé=w, xaver=x, ypsilon=y, dlouhé ypsilon=ý, zuzana=z, žo
 | `vyber na začátek řádku` | vybrat od kurzoru na začátek řádku |
 | `vyber do konce řádku` / `vyber zbytek řádku` | vybrat od kurzoru do konce řádku |
 | `smaž řádek` / `vymaž řádek` | smazat celý řádek |
+| `smaž do konce řádku` / `vymaž zbytek řádku` | smazat od kurzoru do konce řádku |
+| `smaž na začátek řádku` / `vymaž začátek řádku` | smazat od kurzoru na začátek řádku |
 | `vyber <číslo> řádků nahoru/dolů` | vybrat N řádků nahoru/dolů |
 | `smaž <číslo> řádků nahoru/dolů` | smazat N řádků nahoru/dolů |
 | `odsaď` / `odsadit` | zvětšit odsazení |

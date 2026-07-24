@@ -36,6 +36,19 @@ f {user.czech_number}:         key("f{czech_number}")
 (vlož | vložit):               edit.paste()
 (vyjmi | vystřihni):           edit.cut()
 
+(kopíruj vše do schránky | kopírovat vše do schránky | zkopíruj vše do schránky | kopíruj všechno do schránky | zkopíruj všechno do schránky):
+    edit.select_all()
+    edit.copy()
+(vyjmi vše do schránky | vystřihni vše do schránky | vyjmi všechno do schránky | vystřihni všechno do schránky):
+    edit.select_all()
+    edit.cut()
+(kopíruj řádek do schránky | zkopíruj řádek do schránky):
+    edit.select_line()
+    edit.copy()
+(vyjmi řádek do schránky | vystřihni řádek do schránky):
+    edit.select_line()
+    edit.cut()
+
 # ── Úpravy ───────────────────────────────────────────────────────────────────
 (zpět | krok zpět):            edit.undo()
 (znovu | krok znovu):          edit.redo()
@@ -67,6 +80,12 @@ smaž {user.czech_number} následující slova: key("ctrl-delete:{czech_number}"
 (vyber na začátek řádku | vyber začátek řádku): edit.extend_line_start()
 (vyber do konce řádku | vyber zbytek řádku):    edit.extend_line_end()
 (smaž řádek | vymaž řádek):                edit.delete_line()
+(smaž do konce řádku | vymaž do konce řádku | smaž zbytek řádku | vymaž zbytek řádku):
+    edit.extend_line_end()
+    edit.delete()
+(smaž na začátek řádku | vymaž na začátek řádku | smaž začátek řádku | vymaž začátek řádku):
+    edit.extend_line_start()
+    edit.delete()
 vyber {user.czech_number} řádků nahoru:    key("shift-up:{czech_number}")
 vyber {user.czech_number} řádků dolů:      key("shift-down:{czech_number}")
 smaž {user.czech_number} řádků nahoru:     key("shift-up:{czech_number} backspace")
