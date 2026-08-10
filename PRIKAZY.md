@@ -22,6 +22,7 @@ spolehlivě, protože poslouchá anglický model), nebo spolehlivěji anglicky `
 | *cokoliv jiného* | napíše se to jako text |
 | `číslo <číslo>` | vloží číslici, např. „číslo pět" → `5` |
 | `příkaz <fráze>` | „řekne" frázi Talonu (`mimic`) — spustí libovolný anglický Talon příkaz, aniž bys musel přepínat režim |
+| `řekni <fráze>` | zkratka pro `příkaz say <fráze>` — vloží frázi jako text přes anglický příkaz `say <text>` (`command` režim), místo přímého vložení v češtině |
 | `tečka` / `otazník` / `vykřičník` / `čárka` | vloží `.` `?` `!` `,` |
 | `položka seznamu` / `bod seznamu` | vloží `* ` |
 | `uppgift` | vloží `- [ ] ` (checkbox) |
