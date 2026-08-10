@@ -16,6 +16,7 @@ language: cs
 <phrase>:                      insert("{phrase} ")
 číslo {user.czech_number}:     insert("{czech_number} ")
 příkaz <phrase>:               user.czech_run_command("{phrase}")
+řekni <phrase>:                  user.czech_run_command("say {phrase}")
 
 ^tečka:                        insert(". ")
 ^otazník:                      insert("? ")
@@ -62,16 +63,16 @@ hláskuj <user.czech_letters>: insert("{czech_letters}")
 (nápověda abeceda | pomoc abeceda): user.help_list("user.czech_letter")
 
 # ── Znak ─────────────────────────────────────────────────────────────────────
-smaž:                          key("backspace")
-smaž doprava:                  key("delete")
+(smaž | vymaž):                key("backspace")
+(smaž doprava | vymaž doprava): key("delete")
 mazec:                         key("delete")
 
 # ── Slovo ────────────────────────────────────────────────────────────────────
 (vyber slovo | označ slovo):   edit.select_word()
-(smaž předchozí slovo | smaž předchozího slovo):          key("ctrl-backspace")
-(smaž následující slovo | smaž další slovo | smaž slovo): key("ctrl-delete")
-smaž {user.czech_number} předchozí slova:  key("ctrl-backspace:{czech_number}")
-smaž {user.czech_number} následující slova: key("ctrl-delete:{czech_number}")
+(smaž předchozí slovo | smaž předchozího slovo | vymaž předchozí slovo | vymaž předchozího slovo): key("ctrl-backspace")
+(smaž následující slovo | smaž další slovo | smaž slovo | vymaž následující slovo | vymaž další slovo | vymaž slovo): key("ctrl-delete")
+(smaž | vymaž) {user.czech_number} předchozí slova:  key("ctrl-backspace:{czech_number}")
+(smaž | vymaž) {user.czech_number} následující slova: key("ctrl-delete:{czech_number}")
 
 # ── Řádek ────────────────────────────────────────────────────────────────────
 (začátek řádku | jdi na začátek):           edit.line_start()
@@ -88,8 +89,8 @@ smaž {user.czech_number} následující slova: key("ctrl-delete:{czech_number}"
     edit.delete()
 vyber {user.czech_number} řádků nahoru:    key("shift-up:{czech_number}")
 vyber {user.czech_number} řádků dolů:      key("shift-down:{czech_number}")
-smaž {user.czech_number} řádků nahoru:     key("shift-up:{czech_number} backspace")
-smaž {user.czech_number} řádků dolů:       key("shift-down:{czech_number} backspace")
+(smaž | vymaž) {user.czech_number} řádků nahoru: key("shift-up:{czech_number} backspace")
+(smaž | vymaž) {user.czech_number} řádků dolů:  key("shift-down:{czech_number} backspace")
 ^(odsaď | odsadit):                        edit.indent_more()
 ^(přisaď | přisadit):                      edit.indent_less()
 nový řádek:
@@ -98,7 +99,7 @@ nový řádek:
 
 # ── Odstavec ─────────────────────────────────────────────────────────────────
 (vyber odstavec | označ odstavec):          edit.select_paragraph()
-(smaž odstavec | odstavec):                edit.delete_paragraph()
+(smaž odstavec | vymaž odstavec | odstavec): edit.delete_paragraph()
 (kopíruj odstavec | zkopíruj odstavec):    user.copy_paragraph()
 (vyjmi odstavec | vystřihni odstavec):     user.cut_paragraph()
 nový odstavec:
